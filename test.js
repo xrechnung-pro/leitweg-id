@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { parseLeitwegId, isValidLeitwegId, checkDigits } from './index.js';
+assert.ok(isValidLeitwegId('991-33333TEST-33'));
+assert.ok(isValidLeitwegId('04011000-1234512345-06'));
+assert.ok(isValidLeitwegId(' 991-33333test-33 '));
+assert.equal(parseLeitwegId('991-33333TEST-34').code, 'CHECKSUM');
+assert.equal(parseLeitwegId('991-33333TEST-34').expected, '33');
+assert.equal(parseLeitwegId('04011000-1234512345-07').expected, '06');
+assert.equal(parseLeitwegId('99133333').code, 'PARTS');
+assert.equal(parseLeitwegId('9-1-33').code, 'GROB');
+assert.equal(parseLeitwegId('991-AB_C-33').code, 'FEIN');
+assert.equal(checkDigits('991', '33333TEST'), '33');
+console.log('ok');
