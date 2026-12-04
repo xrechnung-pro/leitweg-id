@@ -1,0 +1,14 @@
+{
+  "name": "leitweg-id",
+  "version": "1.0.0",
+  "description": "Leitweg-ID pruefen und Pruefziffer berechnen (XRechnung, ISO 7064 Mod 97-10). Ohne Abhaengigkeiten.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "scripts": { "test": "node test.js" },
+  "keywords": ["leitweg-id", "xrechnung", "e-rechnung", "einvoice", "zugferd", "peppol", "validator"],
+  "homepage": "https://xrechnung-pro.de/leitweg-id-pruefen",
+  "repository": { "type": "git", "url": "https://github.com/xrechnung-pro/leitweg-id" },
+  "license": "MIT"
+}
